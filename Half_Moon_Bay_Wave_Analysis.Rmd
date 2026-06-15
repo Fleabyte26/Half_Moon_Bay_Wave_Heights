@@ -1,0 +1,51 @@
+---
+title: "Half Moon Bay Wave Analysis"
+author: "Kris"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output: ioslides_presentation
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(plotly)
+```
+
+## Half Moon Bay Surf Conditions
+
+This presentation was created on **`r format(Sys.Date(), '%B %d, %Y')`** and explores wave height data for popular surf breaks around Half Moon Bay.
+
+## Sample Wave Height Data
+
+```{r}
+wave_data <- data.frame(
+  spot = c("Ross's Cove", "Rockaway Beach", "Linda Mar", "Mavericks"),
+  wave_height_ft = c(4, 5, 3, 25),
+  period_sec = c(12, 10, 9, 18)
+)
+wave_data
+```
+
+## Interactive Plotly Chart
+
+```{r}
+plot_ly(wave_data, x = ~spot, y = ~wave_height_ft, type = "bar",
+        marker = list(color = c("steelblue", "seagreen", "goldenrod", "firebrick"))) %>%
+  layout(title = "Average Wave Height by Spot",
+         xaxis = list(title = "Surf Spot"),
+         yaxis = list(title = "Wave Height (ft)"))
+```
+
+## Wave Period vs Height
+
+```{r}
+plot_ly(wave_data, x = ~period_sec, y = ~wave_height_ft, type = "scatter",
+        mode = "markers", marker = list(size = 15, color = "darkblue"),
+        text = ~spot, hoverinfo = "text+x+y") %>%
+  layout(title = "Wave Period vs Height",
+         xaxis = list(title = "Dominant Period (sec)"),
+         yaxis = list(title = "Wave Height (ft)"))
+```
+
+## Thank You
+
+Created with R Markdown, knitr, and Plotly.
